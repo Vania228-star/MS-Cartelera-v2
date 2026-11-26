@@ -51,6 +51,10 @@ public class EventoService {
     }
 
     public Evento guardarEvento(Evento evento) {
+        if (evento.getEventoid() == null || evento.getEventoid().isBlank()) {
+            evento.setEventoid("EVT-" + java.util.UUID.randomUUID()
+                    .toString().substring(0, 8).toUpperCase());
+        }
         return eventoRepository.save(evento);
     }
 

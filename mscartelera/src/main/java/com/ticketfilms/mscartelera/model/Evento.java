@@ -31,7 +31,7 @@ public class Evento{
     private String titulo;
 
     @NotBlank(message = "La descripción es obligatoria")
-    @Column(name= "descripcion", nullable = false)
+    @Column(name= "descripcion", length = 2000)
     private String descripcion;
 
     @NotBlank(message = "El tipo de evento es obligatorio")
